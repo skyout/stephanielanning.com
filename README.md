@@ -32,12 +32,9 @@ Open the address it prints (usually http://localhost:5173). The page reloads by 
 | `src/music.js` | Background music and the speaker button |
 | `src/assets/` | The 3D model (`.glb`) and the music (`.mp3`) |
 | `public/` | Icons, link-preview image and server settings, copied into the build as they are |
+| `scene/` | Python scripts that build the 3D model and the music |
 
-To update the scene, replace `src/assets/christmas-house.glb` and build again. The model is compressed with [meshopt](https://gltf-transform.dev/cli). To shrink a new Blender export the same way:
-
-```sh
-npx @gltf-transform/cli meshopt new-export.glb src/assets/christmas-house.glb --level medium
-```
+To change the house or the music, see [scene/README.md](scene/README.md). You can also replace `src/assets/christmas-house.glb` with your own export.
 
 Add `?paint=0` to the address to see the scene without the brushstroke filter.
 
@@ -60,4 +57,4 @@ Browsers don't allow sound until a visitor interacts with a page, so the music u
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The font in `scene/fonts/` has its own license, the [SIL Open Font License](scene/fonts/OFL.txt).
