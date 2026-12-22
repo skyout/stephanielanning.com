@@ -80,6 +80,7 @@ M = dict(
     glow=mat("WindowGlow", tex="window_glow.png", emit_tex=True, strength=5.0),   # golden-amber beacons
     brick=mat("Brick", tex="brick.png", rough=0.85),
     lattice=mat("GreenLattice", tex="lattice.png", rough=0.8, emit_tex=True, strength=3.0),   # holds its green under the warm porch light
+    lattice_w=mat("WhiteLattice", tex="lattice_white.png", rough=0.85),
     door=mat("DoorWood", "#e8e4dc", rough=0.5),
     shutter=mat("Shutter", "#2b3140", rough=0.6),
     needle=mat("PineNeedles", "#2a5a43", rough=0.85),
@@ -418,7 +419,7 @@ LDECKS = [[(WG['x1'] + 0.9, _ly0), (RSX1, _ly0), (RSX1, _ly1), (WG['x1'] + 0.9, 
 for poly in LDECKS:
     _c = np.mean(poly, 0)
     po.hull([(x, y, z) for (x, y) in poly for z in (LD - 0.09, LD)], 0)
-    po.hull([(x + (_c[0] - x) * 0.02, y + (_c[1] - y) * 0.02, z) for (x, y) in poly for z in (0.0, LD - 0.09)], 1)     # green lattice skirt
+    po.hull([(x + (_c[0] - x) * 0.02, y + (_c[1] - y) * 0.02, z) for (x, y) in poly for z in (0.0, LD - 0.09)], 2)     # white lattice skirt
     po.hull([(x + (_c[0] - x) * 0.008, y + (_c[1] - y) * 0.008, z) for (x, y) in poly for z in (LD - 0.16, LD - 0.09)], 0)   # white rim board
 PLANTER = (-2.35, RSX0 - 0.05, _ly1 + 0.05, _ly1 + 1.25)                            # white planter of flowers in the crook of the L
 po.box(PLANTER[0], PLANTER[1], PLANTER[2], PLANTER[3], 0.0, LD + 0.3, 0)
@@ -429,7 +430,7 @@ for cx_ in (4.3, RW['x0'] + 0.12): po.cyl((cx_, EY + 0.2, 1.4), 0.125, 0.11, 2.8
 rail((RSX1, RPY + 0.05), (4.4, RPY + 0.05)); rail((4.4, RPY + 0.05), (4.4, RW['yf']))
 steps_y(RSX0, RSX1, RPY, bot=LD)
 for x_ in (RSX0 + 0.05, RSX1 - 0.05): stair_rail((x_, RPY), (x_, RPY - 0.96))                                                                       # steps straight down from the right door onto the low deck (scan: x 0.15-1.35)
-porches = hlink("Porches", po.bm, [M['trim'], M['lattice']], uv_scale=0.9)
+porches = hlink("Porches", po.bm, [M['trim'], M['lattice'], M['lattice_w']], uv_scale=0.9)
 
 sc_b = B()
 sc_b.box(NOTCH, NOTCH + 0.2, -6.6, -6.4, 2.0, 2.32, 1); sc_b.box(NOTCH + 0.02, NOTCH + 0.17, -6.57, -6.43, 2.03, 2.28, 0)   # lantern on the cut-back wall
@@ -883,7 +884,7 @@ for (x, y, h, kind, _, _) in near:
 
 # ------------------------------------------------------------------ bare winter trees framing the scene (painting style): dark trunks, snow along every branch
 RAD = [0.30, 0.13, 0.065, 0.032, 0.016]
-bt_paths = [[] for _ in RAD]; bt_snow = [[] for _ in RAD]; trunk_lines = []
+bt_paths = [[] for _ in RAD]; bt_snow = [[] for _ in RAD]
 def grow(p, d, L, depth, r_):
     pts = [p.copy()]; n = 6
     for k in range(n):
@@ -893,7 +894,6 @@ def grow(p, d, L, depth, r_):
     bt_paths[depth].append([tuple(q) for q in pts])
     if depth >= 1:   # snow lying along the top of the branch
         bt_snow[depth].append([tuple(q + Vector((0, 0, RAD[depth] * 0.85))) for q in pts[1:]])
-    if depth == 0: trunk_lines.append(pts)
     if depth < len(RAD) - 1:
         kids = 4 if depth == 0 else (3 if depth < 3 else 2)
         for c in range(kids):
@@ -904,16 +904,11 @@ def grow(p, d, L, depth, r_):
 def bare_tree(x, y, h, seed):
     r_ = random.Random(seed); g = ground_h(x, y) - 0.25
     grow(Vector((x, y, g)), Vector((r_.uniform(-0.05, 0.05), r_.uniform(-0.05, 0.05), 1)).normalized(), h * 0.62, 0, r_)
-BARE = [(9.5, -8.6, 17, 1), (9.0, 8.2, 16, 2), (-6.0, -13.0, 15, 3), (-8.0, 13.5, 14, 4), (2.0, -14.5, 13, 5), (3.0, 14.5, 15, 6), (-14.0, -6.5, 16, 7), (-15.0, 5.5, 17, 8)]
+BARE = [(-6.0, -13.0, 15, 3), (-8.0, 13.5, 14, 4), (2.0, -14.5, 13, 5), (3.0, 14.5, 15, 6), (-14.0, -6.5, 16, 7), (-15.0, 5.5, 17, 8)]
 for (al, ac, h, sd) in BARE: bare_tree(*vf(al, ac), h, sd)
 bark2 = mat("WinterBark", "#3a2c26", rough=0.9)
 bare_objs = [tube(f"BareTrees_{k}", bt_paths[k], RAD[k], bark2, res=2 if k < 2 else 1) for k in range(len(RAD))]
 bare_objs += [tube(f"BranchSnow_{k}", bt_snow[k], RAD[k] * 0.8, M['snow'], res=1) for k in range(1, len(RAD)) if bt_snow[k]]
-# warm-white fairy lights spiralling up the right-hand framing tree
-tl = trunk_lines[1]; P_ = np.array([tuple(q) for q in tl]); Ls = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))]
-for k in range(36):
-    sL = 1.0 + k / 36 * (Ls[-1] - 3.0); c_ = np.array([np.interp(sL, Ls, P_[:, j]) for j in range(3)]); a_ = k * 1.1
-    bulbs[0 if k % 3 else 1].sphere((c_[0] + math.cos(a_) * 0.36, c_[1] + math.sin(a_) * 0.36, c_[2]), 0.032, 0, sub=1); nb += 1
 log(f"bare trees: {len(BARE)}")
 
 # sky dome (emissive twilight gradient)

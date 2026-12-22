@@ -83,12 +83,13 @@ save("stone.png", img)
 
 soft_noise(512, 1024, 40, 1.0); brush(512, 1024, 1.0); brush(512, 1024, 1.0)   # unused draws, as above
 
-# --- green porch lattice: diagonal slats over dark gaps
+# --- porch lattice, diagonal slats over darker gaps: green under the upper porches, white under the low deck
 S = 256; yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
 a = ((xx + yy) % 64) < 18; b = ((xx - yy) % 64) < 18
-slat = np.array([0.03, 0.17, 0.10]); gap = np.array([0.008, 0.035, 0.022])
-img = np.where((a | b)[..., None], slat * (0.9 + 0.1 * (a & b)[..., None]), gap)
-save("lattice.png", img)
+for name, slat, gap in (("lattice.png", [0.03, 0.17, 0.10], [0.008, 0.035, 0.022]),
+                        ("lattice_white.png", [0.93, 0.94, 0.96], [0.42, 0.44, 0.50])):
+    img = np.where((a | b)[..., None], np.array(slat) * (0.9 + 0.1 * (a & b)[..., None]), np.array(gap))
+    save(name, img)
 
 # --- winter twilight sky (u = around, v = up): deep indigo above, rich twilight blue #1a2b4c through the middle, a faint lighter band at the horizon
 H, W = 512, 1024
