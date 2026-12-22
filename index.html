@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Merry Christmas</title>
+    <meta name="description" content="A snowy Maine Christmas card. Drag to look around while the snow falls." />
+    <meta name="theme-color" content="#1a2b4c" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://stephanielanning.com/" />
+    <meta property="og:title" content="Merry Christmas" />
+    <meta property="og:description" content="A snowy Maine Christmas card. Drag to look around while the snow falls." />
+    <meta property="og:image" content="https://stephanielanning.com/preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene" role="img" aria-label="A snow-covered house at twilight with glowing windows, under the words Merry Christmas"></canvas>
+
+    <p id="hint" role="status"></p>
+
+    <button id="music" class="muted" type="button" aria-label="Play music" aria-pressed="false">
+      <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+      <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="m16 9 6 6M22 9l-6 6" /></svg>
+    </button>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

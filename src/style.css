@@ -1,0 +1,75 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #1a2b4c;
+}
+
+/* The canvas fades up out of the twilight-blue page once the scene is ready. */
+#scene {
+  display: block;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.ready #scene {
+  opacity: 1;
+}
+
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  margin: 0;
+  transform: translateX(-50%);
+  color: #efe6d6;
+  font: 15px/1.3 Georgia, serif;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-shadow: 0 1px 6px #000;
+  opacity: 0;
+  transition: opacity 1.2s;
+  pointer-events: none;
+}
+
+#hint.visible {
+  opacity: 0.8;
+}
+
+#music {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(243, 236, 223, 0.35);
+  border-radius: 50%;
+  background: rgba(14, 26, 51, 0.45);
+  color: #f3ecdf;
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+#music svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#music .off,
+#music.muted .on {
+  display: none;
+}
+
+#music.muted .off {
+  display: block;
+}

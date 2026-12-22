@@ -1,0 +1,31 @@
+# Settings for Apache hosting (GoDaddy cPanel). Vite copies this file into dist/ on every build.
+
+# Send the 3D model, music and icons with the right types.
+AddType model/gltf-binary .glb
+AddType audio/mpeg .mp3
+AddType image/svg+xml .svg
+AddType application/manifest+json .webmanifest
+
+# Compress text and the model on the way out.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/manifest+json model/gltf-binary
+</IfModule>
+
+# Files in assets/ get a new name whenever they change, so browsers can keep them for a year.
+# index.html is always checked again, so visitors see a new version straight away.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType model/gltf-binary "access plus 1 year"
+  ExpiresByType audio/mpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+# Once the SSL certificate is active, remove the "#" from the three lines below to send everyone to https://
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
